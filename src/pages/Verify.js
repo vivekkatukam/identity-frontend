@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { TextField, Button, Container, Typography } from "@mui/material";
+import { TextField, Button, Container, Typography, Card, CardContent } from "@mui/material";
 
-import { verifyIdentity } from "../services/api";
+import { verifyIdentity, getIdentity } from "../services/api";
 import Loader from "../components/Loader";
 
 function Verify() {
@@ -10,6 +10,7 @@ function Verify() {
   });
 
   const [result, setResult] = useState("");
+  const [identity, setIdentity] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -21,25 +22,32 @@ function Verify() {
     if (!idValue) {
       setError("Please enter a valid user ID.");
       setResult("");
+      setIdentity(null);
       return;
     }
 
     if (!/^[0-9]+$/.test(idValue)) {
       setError("User ID must be a number.");
       setResult("");
+      setIdentity(null);
       return;
     }
 
     setLoading(true);
     setError("");
+    setResult("");
+    setIdentity(null);
 
     try {
       const res = await verifyIdentity(idValue);
       setResult(res.data);
+      if (res.data === "Identity Verified ✅") {
+        const identityRes = await getIdentity(idValue);
+        setIdentity(identityRes.data);
+      }
     } catch (err) {
       const message = err?.response?.data || err?.response?.statusText || err?.message || "Error verifying";
       setError(message);
-      setResult("");
     }
 
     setLoading(false);
@@ -65,6 +73,16 @@ function Verify() {
 
       {loading && <Loader />}
       {result && <Typography mt={2}>{result}</Typography>}
+      {identity && (
+        <Card sx={{ mt: 2 }}>
+          <CardContent>
+            <Typography variant="h6">Identity Details</Typography>
+            <Typography>Name: {identity.name}</Typography>
+            <Typography>Email: {identity.email}</Typography>
+            <Typography>Document Number: {identity.documentNumber}</Typography>
+          </CardContent>
+        </Card>
+      )}
       {error && (
         <Typography mt={2} color="error">
           {error}

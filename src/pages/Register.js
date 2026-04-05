@@ -2,15 +2,15 @@ import { useState } from "react";
 import { TextField, Button, Container } from "@mui/material";
 import { toast } from "react-toastify";
 
-import API from "../services/api";
+import { registerIdentity } from "../services/api";
 import Loader from "../components/Loader";
 import { validateForm } from "../utils/validation";
 
 function Register() {
   const [form, setForm] = useState({
-    id: "",
     name: "",
-    dob: ""
+    email: "",
+    documentNumber: ""
   });
 
   const [loading, setLoading] = useState(false);
@@ -25,14 +25,13 @@ function Register() {
     setLoading(true);
 
     try {
-      const identityData = {
+      await registerIdentity({
         name: form.name,
-        email: form.dob, // assuming dob is used as email
-        documentNumber: form.id
-      };
-
-      await API.post("/register", identityData);
+        email: form.email,
+        documentNumber: form.documentNumber
+      });
       toast.success("Identity Registered");
+      setForm({ name: "", email: "", documentNumber: "" });
     } catch {
       toast.error("Registration Failed");
     }
@@ -44,9 +43,31 @@ function Register() {
     <Container>
       <h2>Register Identity</h2>
 
-      <TextField label="User ID" name="id" fullWidth margin="normal" onChange={handleChange} />
-      <TextField label="Name" name="name" fullWidth margin="normal" onChange={handleChange} />
-      <TextField type="date" label="Date of Birth" name="dob" fullWidth margin="normal" onChange={handleChange} />
+      <TextField
+        label="Name"
+        name="name"
+        value={form.name}
+        fullWidth
+        margin="normal"
+        onChange={handleChange}
+      />
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        value={form.email}
+        fullWidth
+        margin="normal"
+        onChange={handleChange}
+      />
+      <TextField
+        label="Document Number"
+        name="documentNumber"
+        value={form.documentNumber}
+        fullWidth
+        margin="normal"
+        onChange={handleChange}
+      />
 
       <Button variant="contained" onClick={handleSubmit}>
         Register

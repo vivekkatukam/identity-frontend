@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { Container, Typography, Button, List, ListItem, ListItemText } from "@mui/material";
 
-import API from "../services/api";
+import { getIdentities } from "../services/api";
 
 function Home() {
-  const [chain, setChain] = useState([]);
+  const [identities, setIdentities] = useState([]);
 
-  const handleGetChain = async () => {
+  const handleGetIdentities = async () => {
     try {
-      const res = await API.get("/chain");
-      setChain(res.data);
+      const res = await getIdentities();
+      setIdentities(res.data);
     } catch (error) {
-      console.error("Error fetching chain:", error);
+      console.error("Error fetching identities:", error);
     }
   };
 
@@ -25,17 +25,17 @@ function Home() {
         Secure • Decentralized • Tamper-proof
       </Typography>
 
-      <Button variant="contained" onClick={handleGetChain} sx={{ mt: 2 }}>
-        View Blockchain
+      <Button variant="contained" onClick={handleGetIdentities} sx={{ mt: 2 }}>
+        View Identities
       </Button>
 
-      {chain.length > 0 && (
+      {identities.length > 0 && (
         <List sx={{ mt: 2 }}>
-          {chain.map((block, index) => (
-            <ListItem key={index}>
+          {identities.map((identity) => (
+            <ListItem key={identity.id}>
               <ListItemText
-                primary={`Block ${index + 1}`}
-                secondary={`Data: ${block.data}, Hash: ${block.hash}, Prev: ${block.previousHash}`}
+                primary={`ID: ${identity.id} - ${identity.name}`}
+                secondary={`Email: ${identity.email}, Document: ${identity.documentNumber}`}
               />
             </ListItem>
           ))}
