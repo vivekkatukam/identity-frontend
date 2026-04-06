@@ -3,10 +3,10 @@ import axios from "axios";
 
 const defaultBaseURL = window.location.hostname === "localhost"
   ? "http://localhost:8080/api/blockchain"
-  : "/api/blockchain";
+  : "https://identitybackend-8i4u.onrender.com/api/blockchain";
 const baseURL = process.env.REACT_APP_API_BASE_URL || defaultBaseURL;
 if (!process.env.REACT_APP_API_BASE_URL && window.location.hostname !== "localhost") {
-  console.info("Using same-origin API path. Ensure Vercel rewrites /api to the backend.");
+  console.info(`Using default production API base URL: ${baseURL}`);
 }
 const API = axios.create({
   baseURL
