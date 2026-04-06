@@ -32,11 +32,12 @@ function Register() {
       });
       toast.success("Identity Registered");
       setForm({ name: "", email: "", documentNumber: "" });
-    } catch {
-      toast.error("Registration Failed");
+    } catch (error) {
+      const message = error?.response?.data?.message || error?.message || "Registration Failed";
+      toast.error(message);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
