@@ -5,6 +5,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "env": {
-    "REACT_APP_API_BASE_URL": "@react_app_api_base_url"
+    "REACT_APP_API_BASE_URL": "https://identitybackend-8i4u.onrender.com/api/blockchain"
   }
 }
