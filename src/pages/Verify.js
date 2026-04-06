@@ -42,8 +42,13 @@ function Verify() {
       const res = await verifyIdentity(idValue);
       setResult(res.data);
       if (res.data === "Identity Verified ✅") {
-        const identityRes = await getIdentity(idValue);
-        setIdentity(identityRes.data);
+        try {
+          const identityRes = await getIdentity(idValue);
+          setIdentity(identityRes.data);
+        } catch (err) {
+          console.error("Failed to fetch identity details:", err);
+          // Don't show error if verification succeeded but detail fetch fails
+        }
       }
     } catch (err) {
       const message = err?.response?.data || err?.response?.statusText || err?.message || "Error verifying";
