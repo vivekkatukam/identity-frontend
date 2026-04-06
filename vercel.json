@@ -1,10 +1,10 @@
 {
-  "projectSettings": {
-    "installCommand": "npm install"
-  },
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "env": {
-    "REACT_APP_API_BASE_URL": "https://identitybackend-8i4u.onrender.com/api/blockchain"
-  }
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://identitybackend-8i4u.onrender.com/api/:path*"
+    }
+  ]
 }
